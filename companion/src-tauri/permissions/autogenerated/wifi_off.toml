@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-wifi-off"
+description = "Enables the wifi_off command without any pre-configured scope."
+commands.allow = ["wifi_off"]
+
+[[permission]]
+identifier = "deny-wifi-off"
+description = "Denies the wifi_off command without any pre-configured scope."
+commands.deny = ["wifi_off"]

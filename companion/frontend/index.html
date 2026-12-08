@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ki-board Off the Hook Companion</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <b class="brand"><span data-i18n="brand">Ki-board 摸鱼</span> <span id="ver" class="dim"></span></b>
+  <span class="dots">
+    <span class="dotitem" id="d-crew" tabindex="0"><i class="dot"></i><span data-i18n="dot.crew_short">Crew</span></span>
+    <span class="dotitem" id="d-serial" tabindex="0"><i class="dot"></i><span data-i18n="dot.serial">串口</span></span>
+    <span class="dotitem" id="d-board" tabindex="0"><i class="dot"></i><span data-i18n="dot.board">板子</span></span>
+  </span>
+  <nav id="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="status" data-i18n="tab.status">状态</button>
+    <button class="tab" role="tab" data-tab="themes" data-i18n="tab.themes">主题</button>
+    <button class="tab" role="tab" data-tab="wifi" data-i18n="tab.wifi">Wi-Fi</button>
+    <button class="tab" role="tab" data-tab="log" data-i18n="tab.log">日志</button>
+    <button class="tab" role="tab" data-tab="settings"><span data-i18n="tab.settings">设置</span><span id="dirty" class="dirty" hidden>*</span></button>
+  </nav>
+  <span class="prefs">
+    <button type="button" id="b-theme" class="ibtn" data-mode="system"><svg viewBox="0 0 24 24" aria-hidden="true"><g class="i-system"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></g><g class="i-light" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/></g><path class="i-dark" d="M20.5 14.3A8.5 8.5 0 0 1 9.7 3.5a8.5 8.5 0 1 0 10.8 10.8z" fill="currentColor"/></svg></button>
+    <button type="button" id="b-lang" class="ibtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.87 15.07l-2.54-2.51.03-.03A17.52 17.52 0 0 0 14.07 6H17V4h-7V2H8v2H1v1.99h11.17C11.5 7.92 10.44 9.75 9 11.35 8.07 10.32 7.3 9.19 6.69 8h-2c.73 1.63 1.73 3.17 2.98 4.56l-5.09 5.02L4 19l5-5 3.11 3.11.76-2.04zM18.5 10h-2L12 22h2l1.12-3h4.75L21 22h2l-4.5-12zm-2.62 7l1.62-4.33L19.12 17h-3.24z"/></svg></button>
+  </span>
+</header>
+
+<section id="p-status" class="pane" role="tabpanel">
+  <div class="cards">
+    <div class="card" id="c-crew"><div class="ct">Kiro Crew</div><div class="cv" id="c-crew-v">-</div><div class="cs" id="c-crew-s"></div></div>
+    <div class="card" id="c-serial"><div class="ct" data-i18n="dot.serial">串口</div><div class="cv" id="c-serial-v">-</div><div class="cs" id="c-serial-s"></div></div>
+    <div class="card" id="c-board"><div class="ct" data-i18n="dot.board">板子</div><div class="cv" id="c-board-v">-</div><div class="cs" id="c-board-s"></div></div>
+  </div>
+  <div class="dim small" id="versions"></div>
+  <h2><span data-i18n="h.slots">会话槽位</span></h2>
+  <div id="slots" class="slots"></div>
+  <h2><span data-i18n="h.remotes">实例</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="tip.remotes">i</span></h2>
+  <div id="remotes" class="slots"></div>
+  <div class="statusbar">
+    <span id="cnt">-</span>
+    <button id="reconnect" data-i18n="btn.reconnect">重连</button>
+    <span id="r-msg" class="dim"></span>
+  </div>
+</section>
+
+<section id="p-themes" class="pane" role="tabpanel">
+  <div class="scroll">
+    <div class="dim small" data-i18n="theme.hint"></div>
+    <input type="file" id="th-file" accept=".aqtheme" hidden>
+    <div id="th-cards" class="thcards"></div>
+    <div class="row"><button id="th-cancel" hidden data-i18n="theme.cancel">取消</button></div>
+    <div class="bar" id="th-bar" hidden><i id="th-bar-i"></i></div>
+    <div id="th-state" class="dim" role="status"></div>
+  </div>
+</section>
+
+<section id="p-wifi" class="pane" role="tabpanel">
+  <div class="scroll">
+    <fieldset>
+      <legend><span data-i18n="wifi.state">板子的 Wi-Fi 状态</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="wifi.tip_state">i</span></legend>
+      <div id="wf-state"></div>
+      <div class="row"><button id="wf-off" data-i18n="wifi.disconnect">断开</button></div>
+    </fieldset>
+    <fieldset>
+      <legend><span data-i18n="wifi.nearby">附近的网络</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="wifi.tip_scan">i</span></legend>
+      <div class="row"><button id="wf-scan" class="primary" data-i18n="wifi.scan">扫描</button> <button id="wf-manual" data-i18n="wifi.manual">手动输入（隐藏网络）…</button></div>
+      <div id="wf-list" class="slots"></div>
+    </fieldset>
+    <div id="wf-join" class="dim"></div>
+    <div class="bar ind" id="wf-bar" hidden><i></i></div>
+    <fieldset>
+      <legend><span data-i18n="wifi.saved">已保存的网络</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="wifi.tip_saved">i</span> <span id="wf-saved-n" class="dim"></span></legend>
+      <div id="wf-saved" class="slots"></div>
+      <div class="row"><button id="wf-forget" data-i18n="wifi.forget">全部忘记…</button></div>
+    </fieldset>
+  </div>
+</section>
+
+<section id="p-log" class="pane" role="tabpanel">
+  <div class="toolbar">
+    <label><input type="checkbox" class="cat-f" value="crew" checked> Crew</label>
+    <label><input type="checkbox" class="cat-f" value="tx" checked> <span data-i18n="log.f_tx">发送帧</span></label>
+    <label><input type="checkbox" class="cat-f" value="rx" checked> <span data-i18n="log.f_rx">板子帧</span></label>
+    <label><input type="checkbox" class="cat-f" value="board" checked> <span data-i18n="log.f_board">板子原始</span></label>
+    <label><input type="checkbox" class="cat-f" value="app" checked> <span data-i18n="log.f_app">程序</span></label>
+    <input type="search" id="q" data-ph-i18n="log.search" placeholder="搜索关键字">
+    <button id="pause" data-i18n="log.pause">暂停滚动</button>
+    <button id="clear" data-i18n="log.clear">清空</button>
+    <button id="copy" data-i18n="log.copy">复制</button>
+    <button id="export" data-i18n="log.export">导出</button>
+    <span id="msg" class="dim"></span>
+  </div>
+  <div id="log"></div>
+</section>
+
+<section id="p-settings" class="pane" role="tabpanel">
+  <div class="scroll">
+    <fieldset>
+      <legend><span data-i18n="set.serial">串口</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="tip.serial">i</span></legend>
+      <div class="row"><select id="s-serial" data-aria-i18n="set.serial"></select> <button id="s-ports" data-i18n="btn.ports">刷新串口</button></div>
+    </fieldset>
+    <fieldset>
+      <legend><span data-i18n="set.slots">槽位</span> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="tip.slots">i</span></legend>
+      <div class="blk"><label><input type="checkbox" id="s-remote"> <span data-i18n="set.remote">包含远程实例</span></label> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="tip.remote">i</span></div>
+      <div class="blk"><label><input type="checkbox" id="s-prefix"> <span data-i18n="set.prefix">远程会话标题前加实例名</span></label> <span class="info" tabindex="0" role="img" data-aria-i18n="info.label" data-tip-i18n="tip.prefix">i</span></div>
+      <div class="row"><button id="s-sess" data-i18n="btn.refresh_sessions">刷新会话列表</button> <span id="s-count" class="dim"></span></div>
+      <div id="slotcards" class="scards"></div>
+      <div class="row sbar"><input type="text" id="sq" data-ph-i18n="set.filter" placeholder="" autocomplete="off"><button id="sq-x" data-i18n="btn.clear" data-tip-i18n="set.filter_clear">清空</button><span id="sq-note" class="dim small"></span></div>
+      <div id="sess" class="slist" tabindex="0" role="listbox" aria-multiselectable="true" data-aria-i18n="set.list_aria"></div>
+    </fieldset>
+    <fieldset>
+      <legend data-i18n="set.logs">日志与窗口</legend>
+      <label class="blk"><input type="checkbox" id="s-raw"> <span data-i18n="set.raw">记录板子原始日志</span></label>
+      <label class="blk"><input type="checkbox" id="s-file"> <span data-i18n="set.file">写日志文件</span></label>
+      <div class="dim" id="s-path"></div>
+      <label class="blk"><input type="checkbox" id="s-tray"> <span data-i18n="set.tray">关闭窗口时缩到托盘继续转发</span></label>
+    </fieldset>
+  </div>
+  <footer class="sfoot">
+    <div class="row"><button id="s-save" class="primary" data-i18n="btn.save">保存并应用</button> <span id="s-msg"></span></div>
+    <div class="dim small" id="s-cfg"></div>
+  </footer>
+</section>
+
+<div id="modal"><div class="box">
+  <b data-i18n="close.title">关闭窗口？</b>
+  <p data-i18n="close.body"></p>
+  <div class="btns"><button id="h-tray" data-i18n="close.tray">缩到托盘继续转发</button> <button id="h-exit" data-i18n="close.exit">直接退出</button> <button id="h-cancel" data-i18n="btn.cancel">取消</button></div>
+</div></div>
+<div id="modal2"><div class="box">
+  <b data-i18n="unsaved.title">设置还没有保存</b>
+  <p data-i18n="unsaved.body"></p>
+  <div class="btns"><button id="u-save" class="primary" data-i18n="btn.save">保存并应用</button> <button id="u-drop" data-i18n="unsaved.drop">放弃改动</button> <button id="u-stay" data-i18n="unsaved.stay">留在设置</button></div>
+</div></div>
+<div id="modal3"><div class="box wide">
+  <b data-i18n="wifi.dlg.title">连接 Wi-Fi</b>
+  <form id="wf-form" autocomplete="off">
+    <label class="fld"><span data-i18n="wifi.dlg.ssid">网络名称（SSID）</span><input type="text" id="wf-ssid" maxlength="64" spellcheck="false" autocomplete="off"></label>
+    <label class="blk" id="wf-open-row"><input type="checkbox" id="wf-open"> <span data-i18n="wifi.dlg.open">这是开放网络（没有密码）</span></label>
+    <label class="fld" id="wf-pw-row"><span data-i18n="wifi.dlg.password">密码</span>
+      <span class="pw"><input type="password" id="wf-pw" maxlength="63" spellcheck="false" autocomplete="new-password"><button type="button" id="wf-eye" data-i18n="wifi.dlg.show">显示</button></span></label>
+    <div class="dim small" id="wf-note"></div>
+    <div id="wf-err" class="err small"></div>
+    <div class="btns"><button type="submit" id="wf-go" class="primary" data-i18n="wifi.dlg.go">连接</button> <button type="button" id="wf-cancel" data-i18n="btn.cancel">取消</button></div>
+  </form>
+</div></div>
+<div id="modal4"><div class="box">
+  <b data-i18n="wifi.forget_title">忘记全部已保存的网络？</b>
+  <p id="wf-forget-body"></p>
+  <div class="btns"><button id="wf-forget-yes" class="primary" data-i18n="wifi.forget_yes">全部忘记</button> <button id="wf-forget-no" data-i18n="btn.cancel">取消</button></div>
+</div></div>
+<div id="modal5"><div class="box wide">
+  <b id="th-dlg-title"></b>
+  <div id="th-dlg-pack" hidden><img id="th-dlg-prev" alt="" class="thprev"><div id="th-dlg-info" class="dim small"></div></div>
+  <p id="th-dlg-body"></p>
+  <div class="btns"><button id="th-dlg-yes" class="primary"></button> <button id="th-dlg-no" data-i18n="btn.cancel">取消</button></div>
+</div></div>
+<div id="tip" role="tooltip" hidden></div>
+<script src="fuzzy.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

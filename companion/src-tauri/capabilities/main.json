@@ -1,0 +1,28 @@
+{
+  "identifier": "main-capability",
+  "description": "The main window: its own commands and listening for the close question. No core defaults, no plugins.",
+  "windows": ["main"],
+  "permissions": [
+    "allow-get-log",
+    "allow-clear-log",
+    "allow-export-log",
+    "allow-get-settings",
+    "allow-get-sessions",
+    "allow-save-settings",
+    "allow-set-prefs",
+    "allow-reconnect",
+    "allow-answer-close-hint",
+    "allow-theme-inspect",
+    "allow-theme-install",
+    "allow-theme-use",
+    "allow-theme-delete",
+    "allow-theme-cancel",
+    "allow-wifi-scan",
+    "allow-wifi-join",
+    "allow-wifi-delete",
+    "allow-wifi-forget",
+    "allow-wifi-off",
+    "core:event:allow-listen",
+    "core:event:allow-unlisten"
+  ]
+}

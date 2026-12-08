@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-theme-inspect"
+description = "Enables the theme_inspect command without any pre-configured scope."
+commands.allow = ["theme_inspect"]
+
+[[permission]]
+identifier = "deny-theme-inspect"
+description = "Denies the theme_inspect command without any pre-configured scope."
+commands.deny = ["theme_inspect"]

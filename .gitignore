@@ -1,0 +1,12 @@
+# build outputs
+build/
+.build/
+# tos.py generated per-app state
+firmware/*/dist/
+firmware/*/.build/
+# release images and the build outputs of the scripts
+dist/
+*.log
+*.tmp
+.DS_Store
+__pycache__/
